@@ -1,13 +1,27 @@
 package com.example.dwindle.models;
 
+import jakarta.persistence.*;
+
+@Entity
 public class User {
-    private int user_id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer user_id;;
+
+    @Column(name="email")
     private String email;
+
+    @Column(name="password_hash")
     private String password_hash;
+
+    @Column(name="name")
     private String name;
+
+    @Column(name="preferences")
     private String preferences;
 
-    public User(int user_id, String email, String password_hash, String name, String preferences) {
+    public User() {}
+    public User(Integer user_id, String email, String password_hash, String name, String preferences) {
         this.user_id = user_id;
         this.email = email;
         this.password_hash = password_hash;
@@ -15,11 +29,11 @@ public class User {
         this.preferences = preferences;
     }
 
-    public int getUser_id() {
+    public Integer getUser_id() {
         return user_id;
     }
 
-    public void setUser_id(int user_id) {
+    public void setUser_id(Integer user_id) {
         this.user_id = user_id;
     }
 
