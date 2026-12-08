@@ -3,16 +3,18 @@ package com.example.dwindle.models;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer user_id;;
+    @Column(name="user_id")
+    private Integer userId;
 
     @Column(name="email")
     private String email;
 
-    @Column(name="password_hash")
-    private String password_hash;
+    @Column(name="password")
+    private String password;
 
     @Column(name="name")
     private String name;
@@ -21,20 +23,20 @@ public class User {
     private String preferences;
 
     public User() {}
-    public User(Integer user_id, String email, String password_hash, String name, String preferences) {
-        this.user_id = user_id;
+    public User(Integer userId, String email, String password, String name, String preferences) {
+        this.userId = userId;
         this.email = email;
-        this.password_hash = password_hash;
+        this.password = password;
         this.name = name;
         this.preferences = preferences;
     }
 
-    public Integer getUser_id() {
-        return user_id;
+    public Integer getUserId() {
+        return userId;
     }
 
-    public void setUser_id(Integer user_id) {
-        this.user_id = user_id;
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 
     public String getEmail() {
@@ -45,12 +47,12 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword_hash() {
-        return password_hash;
+    public String getPassword() {
+        return password;
     }
 
-    public void setPassword_hash(String password_hash) {
-        this.password_hash = password_hash;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getName() {

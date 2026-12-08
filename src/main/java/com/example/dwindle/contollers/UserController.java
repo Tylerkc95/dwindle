@@ -30,7 +30,7 @@ public class UserController {
 
     @PutMapping("/users/{id}")
     public User updateUser(@PathVariable int id, @RequestBody User user) {
-        //user.setId(id);
+        user.setUserId(id);
         return userRepository.save(user);
     }
 
