@@ -1,5 +1,6 @@
 package com.example.dwindle.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -10,8 +11,10 @@ public class Item {
     @Column(name = "item_id")
     private Integer itemId;
 
-    @Column(name = "user_id")
-    private Integer userId;
+    @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @Column(name = "project_id")
     private Integer projectId;
@@ -25,14 +28,11 @@ public class Item {
     @Column(name = "description")
     private String description;
 
-    //private List<Tag> tags;
-    //private List<Action> actions;
+//    private List<Tag> tags;
+//    private List<Action> actions;
     public Item() {}
 
-public Item(Integer itemId, Integer userId, Integer projectId, String name, String progress, String description) {
-        this.itemId = itemId;
-        this.userId = userId;
-        this.projectId = projectId;
+    public Item(String name, String progress, String description) {
         this.name = name;
         this.progress = progress;
         this.description = description;
@@ -44,14 +44,6 @@ public Item(Integer itemId, Integer userId, Integer projectId, String name, Stri
 
     public void setItemId(Integer itemId) {
         this.itemId = itemId;
-    }
-
-    public Integer getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Integer userId) {
-        this.userId = userId;
     }
 
     public Integer getProjectId() {
@@ -84,5 +76,13 @@ public Item(Integer itemId, Integer userId, Integer projectId, String name, Stri
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

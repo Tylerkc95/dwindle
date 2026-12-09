@@ -1,6 +1,10 @@
 package com.example.dwindle.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -21,6 +25,10 @@ public class User {
 
     @Column(name="preferences")
     private String preferences;
+
+    @JsonManagedReference
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
+    private List<Item> items = new ArrayList<>();
 
     public User() {}
     public User(Integer userId, String email, String password, String name, String preferences) {
@@ -69,5 +77,13 @@ public class User {
 
     public void setPreferences(String preferences) {
         this.preferences = preferences;
+    }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items;
     }
 }
