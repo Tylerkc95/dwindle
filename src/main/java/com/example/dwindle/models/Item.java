@@ -38,6 +38,10 @@ public class Item {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "item", orphanRemoval = true)
     private List<ItemPhoto> itemPhotos = new ArrayList<>();
 
+    @JsonManagedReference
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "item", orphanRemoval = true)
+    private List<Message> messages = new ArrayList<>();
+
 //    private List<Tag> tags;
 //    private List<Action> actions;
     public Item() {}

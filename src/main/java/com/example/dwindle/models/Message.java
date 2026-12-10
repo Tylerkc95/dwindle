@@ -1,5 +1,6 @@
 package com.example.dwindle.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -13,8 +14,10 @@ public class Message {
     @Column(name="message_id")
     private Integer messageId;
 
-    @Column(name="item_id")
-    private Integer itemId;
+    @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="item_id")
+    private Item item;
 
     @Column(name="role")
     private String role;
@@ -28,9 +31,9 @@ public class Message {
 
     public Message() {}
 
-    public Message(Integer messageId, Integer itemId, String role, String content, Timestamp createdAt) {
+    public Message(Integer messageId, Item item, String role, String content, Timestamp createdAt) {
         this.messageId = messageId;
-        this.itemId = itemId;
+        this.item = item;
         this.role = role;
         this.content = content;
         this.createdAt = createdAt;
@@ -44,12 +47,12 @@ public class Message {
         this.messageId = messageId;
     }
 
-    public Integer getItemId() {
-        return itemId;
+    public Item getItem() {
+        return item;
     }
 
-    public void setItemId(Integer itemId) {
-        this.itemId = itemId;
+    public void setItem(Item item) {
+        this.item = item;
     }
 
     public String getRole() {
