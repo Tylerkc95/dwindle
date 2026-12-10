@@ -30,6 +30,10 @@ public class User {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
     private List<Item> items = new ArrayList<>();
 
+    @JsonManagedReference
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
+    private List<Project> projects = new ArrayList<>();
+
     public User() {}
     public User(Integer userId, String email, String password, String name, String preferences) {
         this.userId = userId;

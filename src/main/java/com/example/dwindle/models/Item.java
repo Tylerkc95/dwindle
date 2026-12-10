@@ -32,10 +32,11 @@ public class Item {
 //    private List<Action> actions;
     public Item() {}
 
-    public Item(String name, String progress, String description) {
+    public Item(String name, String progress, String description, User user) {
         this.name = name;
         this.progress = progress;
         this.description = description;
+        this.user = user;
     }
 
     public Integer getItemId() {
