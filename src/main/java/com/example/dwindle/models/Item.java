@@ -42,7 +42,15 @@ public class Item {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "item", orphanRemoval = true)
     private List<Message> messages = new ArrayList<>();
 
-//    private List<Tag> tags;
+    @JsonManagedReference
+    @ManyToMany
+    @JoinTable(
+            name = "item_tags",
+            joinColumns = @JoinColumn(name = "tag_id"),
+            inverseJoinColumns = @JoinColumn(name = "item_id")
+    )
+    private List<Tag> tags = new ArrayList<>();
+
 //    private List<Action> actions;
     public Item() {}
 
