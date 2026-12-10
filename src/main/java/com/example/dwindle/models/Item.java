@@ -51,7 +51,15 @@ public class Item {
     )
     private List<Tag> tags = new ArrayList<>();
 
-//    private List<Action> actions;
+    @JsonManagedReference
+    @ManyToMany
+    @JoinTable(
+            name = "item_actions",
+            joinColumns = @JoinColumn(name = "action_id"),
+            inverseJoinColumns = @JoinColumn(name = "item_id")
+    )
+    private List<Action> actions = new ArrayList<>();
+
     public Item() {}
 
     public Item(String name, String progress, String description, User user, Project project) {
