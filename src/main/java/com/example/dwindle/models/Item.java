@@ -16,8 +16,10 @@ public class Item {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Column(name = "project_id")
-    private Integer projectId;
+    @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "project_id")
+    private Project project;
 
     @Column(name = "name")
     private String name;
@@ -32,11 +34,12 @@ public class Item {
 //    private List<Action> actions;
     public Item() {}
 
-    public Item(String name, String progress, String description, User user) {
+    public Item(String name, String progress, String description, User user, Project project) {
         this.name = name;
         this.progress = progress;
         this.description = description;
         this.user = user;
+        this.project = project;
     }
 
     public Integer getItemId() {
@@ -47,12 +50,12 @@ public class Item {
         this.itemId = itemId;
     }
 
-    public Integer getProjectId() {
-        return projectId;
+    public Project getProject() {
+        return project;
     }
 
-    public void setProjectId(Integer projectId) {
-        this.projectId = projectId;
+    public void setProject(Project project) {
+        this.project = project;
     }
 
     public String getName() {
