@@ -1,6 +1,7 @@
 package com.example.dwindle.models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
@@ -15,7 +16,7 @@ public class Project {
     @Column(name="project_id")
     private Integer projectId;
 
-    @JsonBackReference
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
@@ -23,13 +24,12 @@ public class Project {
     @Column(name="name")
     private String name;
 
-    @JsonManagedReference
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "project", orphanRemoval = true)
     private List<Item> items = new ArrayList<>();
 
     public Project() {}
-    public Project(Integer projectId, User user, String name) {
-        this.projectId = projectId;
+    public Project(User user, String name) {
         this.user = user;
         this.name = name;
     }
