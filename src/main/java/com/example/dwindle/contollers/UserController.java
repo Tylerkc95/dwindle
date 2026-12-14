@@ -1,4 +1,6 @@
 package com.example.dwindle.contollers;
+import com.example.dwindle.dto.UserDTO;
+import com.example.dwindle.mappers.UserMapper;
 import com.example.dwindle.models.User;
 import com.example.dwindle.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,28 +12,34 @@ import java.util.List;
 public class UserController {
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private UserMapper userMapper;
 
     // @RequestMapping("/users")
 
     @PostMapping("/users")
-    public User createUser(@RequestBody User user) {
-        return userRepository.save(user);
+    public UserDTO createUser(@RequestBody UserDTO userData) {
+        User user = userMapper.toEntity(userData);
+        return userMapper.toDto(userRepository.save(user));
     }
 
     @GetMapping("/users")
-    public List<User> getUsers() {
-        return userRepository.findAll();
+    public List<UserDTO> getUsers() {
+        return userRepository.findAll().stream().map(userMapper::toDto)
+                .toList();
     }
 
     @GetMapping("/users/{id}")
-    public User getUser(@PathVariable int id) {
-        return userRepository.findById(id).orElse(null);
+    public UserDTO getUser(@PathVariable int id) {
+        return userRepository.findById(id).map(userMapper::toDto)
+                .orElse(null);
     }
 
     @PutMapping("/users/{id}")
-    public User updateUser(@PathVariable int id, @RequestBody User user) {
+    public UserDTO updateUser(@PathVariable int id, @RequestBody UserDTO userData) {
+        User user = userMapper.toEntity(userData);
         user.setUserId(id);
-        return userRepository.save(user);
+        return userMapper.toDto(userRepository.save(user));
     }
 
     @DeleteMapping("/users/{id}")
