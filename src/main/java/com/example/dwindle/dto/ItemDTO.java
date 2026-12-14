@@ -1,0 +1,82 @@
+package com.example.dwindle.dto;
+
+import com.example.dwindle.models.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ItemDTO {
+
+    private Integer itemId;
+    private Integer userId;
+    private Integer projectId;
+    private String name;
+    private String progress;
+    private String description;
+//    private List<ItemPhoto> itemPhotos = new ArrayList<>();
+//    private List<Message> messages = new ArrayList<>();
+//    private List<Tag> tags = new ArrayList<>();
+//    private List<Action> actions = new ArrayList<>();
+
+    public ItemDTO() {}
+
+    public ItemDTO(Integer itemId, Integer userId, Integer projectId, String name, String progress, String description) {
+        this.itemId = itemId;
+        this.name = name;
+        this.progress = progress;
+        this.description = description;
+        this.userId = userId;
+        this.projectId = projectId;
+    }
+
+    public Integer getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(Integer itemId) {
+        this.itemId = itemId;
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    public Integer getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Integer projectId) {
+        this.projectId = projectId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getProgress() {
+        return progress;
+    }
+
+    public void setProgress(String progress) {
+        this.progress = progress;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+}
