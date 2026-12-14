@@ -1,6 +1,6 @@
 package com.example.dwindle.models;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -17,8 +17,8 @@ public class User {
     @Column(name="email")
     private String email;
 
-    @Column(name="password")
-    private String password;
+//    @Column(name="password")
+//    private String password;
 
     @Column(name="name")
     private String name;
@@ -26,19 +26,18 @@ public class User {
     @Column(name="preferences")
     private String preferences;
 
-    @JsonManagedReference
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
     private List<Item> items = new ArrayList<>();
 
-    @JsonManagedReference
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
     private List<Project> projects = new ArrayList<>();
 
     public User() {}
-    public User(Integer userId, String email, String password, String name, String preferences) {
-        this.userId = userId;
+    public User(String email, String name, String preferences) {
         this.email = email;
-        this.password = password;
+//        this.password = password;
         this.name = name;
         this.preferences = preferences;
     }
@@ -59,13 +58,13 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
+//    public String getPassword() {
+//        return password;
+//    }
+//
+//    public void setPassword(String password) {
+//        this.password = password;
+//    }
 
     public String getName() {
         return name;
