@@ -1,4 +1,6 @@
 package com.example.dwindle.contollers;
+import com.example.dwindle.dto.ProjectDTO;
+import com.example.dwindle.mappers.ProjectMapper;
 import com.example.dwindle.models.Project;
 import com.example.dwindle.repositories.ProjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,26 +12,31 @@ import java.util.List;
 public class ProjectController {
     @Autowired
     private ProjectRepository projectRepository;
+    @Autowired
+    private ProjectMapper projectMapper;
 
     @PostMapping("/projects")
-    public Project createProject(@RequestBody Project project) {
-        return projectRepository.save(project);
+    public ProjectDTO createProject(@RequestBody ProjectDTO projectData) {
+        Project project = projectRepository.save(projectMapper.toEntity(projectData));
+        return projectMapper.toDto(project);
     }
 
     @GetMapping("/projects")
-    public List<Project> getProjects() {
-        return projectRepository.findAll();
+    public List<ProjectDTO> getProjects() {
+        return projectRepository.findAll().stream().map(projectMapper::toDto).toList();
     }
 
     @GetMapping("/projects/{id}")
-    public Project getProject(@PathVariable int id) {
-        return projectRepository.findById(id).orElse(null);
+    public ProjectDTO getProject(@PathVariable int id) {
+        return projectMapper.toDto(projectRepository.findById(id).orElse(null));
     }
 
     @PutMapping("/projects/{id}")
-    public Project updateProject(@PathVariable int id, @RequestBody Project project) {
+    public ProjectDTO updateProject(@PathVariable int id, @RequestBody ProjectDTO projectData) {
+        Project project = projectMapper.toEntity(projectData);
         project.setProjectId(id);
-        return projectRepository.save(project);
+        Project updatedProject = projectRepository.save(project);
+        return projectMapper.toDto(updatedProject);
     }
 
     @DeleteMapping("/projects/{id}")
