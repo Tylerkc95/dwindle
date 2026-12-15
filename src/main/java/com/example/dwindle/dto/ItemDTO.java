@@ -18,16 +18,17 @@ public class ItemDTO {
 //    private List<ItemPhoto> itemPhotos = new ArrayList<>();
 //    private List<Message> messages = new ArrayList<>();
     private List<Integer> tagIds = new ArrayList<>();
-//    private List<Action> actions = new ArrayList<>();
+    private List<Integer> actionIds = new ArrayList<>();
 
     public ItemDTO() {}
 
-    public ItemDTO(Integer itemId, Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds) {
+    public ItemDTO(Integer itemId, Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds, List<Integer> actionIds) {
         this.itemId = itemId;
         this.name = name;
         this.progress = progress;
         this.description = description;
         this.tagIds = tagIds;
+        this.actionIds = actionIds;
         this.userId = userId;
         this.projectId = projectId;
     }
@@ -86,6 +87,14 @@ public class ItemDTO {
 
     public void setTagIds(List<Integer> tagIds) {
         this.tagIds = tagIds;
+    }
+
+    public List<Integer> getActionIds() {
+        return actionIds;
+    }
+
+    public void setActionIds(List<Integer> actionIds) {
+        this.actionIds = actionIds;
     }
 
 }
