@@ -23,7 +23,7 @@ public class MessageController {
 
     @GetMapping("/messages/{id}")
     public Message getMessage(@PathVariable int id) {
-        return messageRepository.findById(id).orElse(null);
+        return messageRepository.findById(id).orElseThrow(() -> new RuntimeException("Message not found: " + id));
     }
 
     @PutMapping("/messages/{id}")

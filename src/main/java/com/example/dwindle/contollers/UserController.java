@@ -32,7 +32,7 @@ public class UserController {
     @GetMapping("/users/{id}")
     public UserDTO getUser(@PathVariable int id) {
         return userRepository.findById(id).map(userMapper::toDto)
-                .orElse(null);
+                .orElseThrow(() -> new RuntimeException("User not found: " + id));
     }
 
     @PutMapping("/users/{id}")

@@ -27,7 +27,7 @@ public class ActionController {
 
     @GetMapping("/actions/{id}")
     public ActionDTO getAction(@PathVariable int id) {
-        return actionMapper.toDto(actionRepository.findById(id).orElse(null));
+        return actionMapper.toDto(actionRepository.findById(id).orElseThrow(() -> new RuntimeException("Action not found: " + id)));
     }
 
     @PutMapping("/actions/{id}")

@@ -29,7 +29,7 @@ public class TagController {
 
     @GetMapping("/tags/{id}")
     public TagDTO getTag(@PathVariable int id) {
-        return tagMapper.toDto(tagRepository.findById(id).orElse(null));
+        return tagMapper.toDto(tagRepository.findById(id).orElseThrow(() -> new RuntimeException("Tag not found: " + id)));
     }
 
     @PutMapping("/tags/{id}")

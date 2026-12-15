@@ -28,7 +28,7 @@ public class ProjectController {
 
     @GetMapping("/projects/{id}")
     public ProjectDTO getProject(@PathVariable int id) {
-        return projectMapper.toDto(projectRepository.findById(id).orElse(null));
+        return projectMapper.toDto(projectRepository.findById(id).orElseThrow(() -> new RuntimeException("Project not found: " + id)));
     }
 
     @PutMapping("/projects/{id}")

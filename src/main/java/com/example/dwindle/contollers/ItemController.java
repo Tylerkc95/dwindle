@@ -32,7 +32,7 @@ public class ItemController {
 
     @GetMapping("/items/{id}")
     public ItemDTO getItem(@PathVariable int id) {
-        return itemMapper.toDto(itemRepository.findById(id).orElse(null));
+        return itemMapper.toDto(itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found: " + id)));
     }
 
     @PutMapping("/items/{id}")

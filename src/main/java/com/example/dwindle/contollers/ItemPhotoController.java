@@ -23,7 +23,7 @@ public class ItemPhotoController {
 
     @GetMapping("/itemphotos/{id}")
     public ItemPhoto getItemPhoto(@PathVariable int id) {
-        return itemPhotoRepository.findById(id).orElse(null);
+        return itemPhotoRepository.findById(id).orElseThrow(() -> new RuntimeException("ItemPhoto not found: " + id));
     }
 
     @PutMapping("/itemphotos/{id}")

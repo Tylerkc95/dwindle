@@ -42,10 +42,10 @@ public class ItemMapper {
 
     public Item toEntity(ItemDTO dto) {
         if (dto == null) return null;
-        User user = userRepository.findById(dto.getUserId()).orElseThrow(() -> new RuntimeException("User not found" + dto.getUserId()));
-        Project project = projectRepository.findById(dto.getProjectId()).orElseThrow(() -> new RuntimeException("Project not found" + dto.getProjectId()));
-        List<Tag> tags = dto.getTagIds().stream().map(tagId -> tagRepository.findById(tagId).orElseThrow(() -> new RuntimeException("Tag not found" + tagId))).toList();
-        List<Action> actions = dto.getActionIds().stream().map(actionId -> actionRepository.findById(actionId).orElseThrow(() -> new RuntimeException("Action not found" + actionId))).toList();
+        User user = userRepository.findById(dto.getUserId()).orElseThrow(() -> new RuntimeException("User not found: " + dto.getUserId()));
+        Project project = projectRepository.findById(dto.getProjectId()).orElseThrow(() -> new RuntimeException("Project not found: " + dto.getProjectId()));
+        List<Tag> tags = dto.getTagIds().stream().map(tagId -> tagRepository.findById(tagId).orElseThrow(() -> new RuntimeException("Tag not found: " + tagId))).toList();
+        List<Action> actions = dto.getActionIds().stream().map(actionId -> actionRepository.findById(actionId).orElseThrow(() -> new RuntimeException("Action not found: " + actionId))).toList();
 
         return new Item(
                 dto.getName(),
