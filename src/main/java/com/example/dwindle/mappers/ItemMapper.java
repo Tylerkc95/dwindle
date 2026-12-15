@@ -5,6 +5,8 @@ import com.example.dwindle.repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import com.example.dwindle.dto.ItemDTO;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -44,10 +46,18 @@ public class ItemMapper {
     public Item toEntity(ItemDTO dto) {
         if (dto == null) return null;
         User user = userRepository.findById(dto.getUserId()).orElseThrow(() -> new RuntimeException("User not found: " + dto.getUserId()));
-        Project project = projectRepository.findById(dto.getProjectId()).orElseThrow(() -> new RuntimeException("Project not found: " + dto.getProjectId()));
-        List<Tag> tags = dto.getTagIds().stream().map(tagId -> tagRepository.findById(tagId).orElseThrow(() -> new RuntimeException("Tag not found: " + tagId))).toList();
-        List<Action> actions = dto.getActionIds().stream().map(actionId -> actionRepository.findById(actionId).orElseThrow(() -> new RuntimeException("Action not found: " + actionId))).toList();
-        List<ItemPhoto> itemPhotos = dto.getPhotoIds().stream().map(photoId -> itemPhotoRepository.findById(photoId).orElseThrow(() -> new RuntimeException("ItemPhoto not found: " + photoId))).toList();
+        Project project = dto.getProjectId() != null
+                ? projectRepository.findById(dto.getProjectId()).orElseThrow(() -> new RuntimeException("Project not found: " + dto.getProjectId()))
+                : null;
+        List<Tag> tags = dto.getTagIds()!= null
+                ? dto.getTagIds().stream().map(tagId -> tagRepository.findById(tagId).orElseThrow(() -> new RuntimeException("Tag not found: " + tagId))).toList()
+                : new ArrayList<>();
+        List<Action> actions = dto.getActionIds()!= null
+                ? dto.getActionIds().stream().map(actionId -> actionRepository.findById(actionId).orElseThrow(() -> new RuntimeException("Action not found: " + actionId))).toList()
+                : new ArrayList<>();
+        List<ItemPhoto> itemPhotos = dto.getPhotoIds()!= null
+                ? dto.getPhotoIds().stream().map(photoId -> itemPhotoRepository.findById(photoId).orElseThrow(() -> new RuntimeException("ItemPhoto not found: " + photoId))).toList()
+                : new ArrayList<>();
         return new Item(
                 dto.getName(),
                 dto.getProgress(),
