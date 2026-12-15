@@ -17,9 +17,6 @@ public class User {
     @Column(name="email")
     private String email;
 
-//    @Column(name="password")
-//    private String password;
-
     @Column(name="name")
     private String name;
 
@@ -37,7 +34,6 @@ public class User {
     public User() {}
     public User(String email, String name, String preferences) {
         this.email = email;
-//        this.password = password;
         this.name = name;
         this.preferences = preferences;
     }
@@ -57,14 +53,6 @@ public class User {
     public void setEmail(String email) {
         this.email = email;
     }
-
-//    public String getPassword() {
-//        return password;
-//    }
-//
-//    public void setPassword(String password) {
-//        this.password = password;
-//    }
 
     public String getName() {
         return name;
@@ -88,5 +76,13 @@ public class User {
 
     public void setItems(List<Item> items) {
         this.items = items;
+    }
+
+    public List<Project> getProjects() {
+        return projects;
+    }
+
+    public void setProjects(List<Project> projects) {
+        this.projects = projects;
     }
 }

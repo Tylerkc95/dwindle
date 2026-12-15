@@ -25,7 +25,7 @@ public class Project {
     private String name;
 
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "project", orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "project")
     private List<Item> items = new ArrayList<>();
 
     public Project() {}
