@@ -1,8 +1,11 @@
 package com.example.dwindle.contollers;
+import com.example.dwindle.dto.TagDTO;
+import com.example.dwindle.mappers.TagMapper;
 import com.example.dwindle.models.Tag;
 import com.example.dwindle.repositories.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.stream.Collectors;
 
 import java.util.List;
 
@@ -10,26 +13,30 @@ import java.util.List;
 public class TagController {
     @Autowired
     private TagRepository tagRepository;
+    @Autowired
+    private TagMapper tagMapper;
 
     @PostMapping("/tags")
-    public Tag createTag(@RequestBody Tag tag) {
-        return tagRepository.save(tag);
+    public TagDTO createTag(@RequestBody TagDTO tagData) {
+        Tag tag = tagMapper.toEntity(tagData);
+        return tagMapper.toDto(tagRepository.save(tag));
     }
 
     @GetMapping("/tags")
-    public List<Tag> getTags() {
-        return tagRepository.findAll();
+    public List<TagDTO> getTags() {
+        return tagRepository.findAll().stream().map(tagMapper::toDto).toList();
     }
 
     @GetMapping("/tags/{id}")
-    public Tag getTag(@PathVariable int id) {
-        return tagRepository.findById(id).orElse(null);
+    public TagDTO getTag(@PathVariable int id) {
+        return tagMapper.toDto(tagRepository.findById(id).orElse(null));
     }
 
     @PutMapping("/tags/{id}")
-    public Tag updateTag(@PathVariable int id, @RequestBody Tag tag) {
+    public TagDTO updateTag(@PathVariable int id, @RequestBody TagDTO tagData) {
+        Tag tag = tagMapper.toEntity(tagData);
         tag.setTagId(id);
-        return tagRepository.save(tag);
+        return tagMapper.toDto(tagRepository.save(tag));
     }
 
     @DeleteMapping("/tags/{id}")
