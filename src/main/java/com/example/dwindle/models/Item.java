@@ -47,8 +47,8 @@ public class Item {
     @ManyToMany
     @JoinTable(
             name = "item_tags",
-            joinColumns = @JoinColumn(name = "tag_id"),
-            inverseJoinColumns = @JoinColumn(name = "item_id")
+            joinColumns = @JoinColumn(name = "item_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
     private List<Tag> tags = new ArrayList<>();
 
@@ -56,8 +56,8 @@ public class Item {
     @ManyToMany
     @JoinTable(
             name = "item_actions",
-            joinColumns = @JoinColumn(name = "action_id"),
-            inverseJoinColumns = @JoinColumn(name = "item_id")
+            joinColumns = @JoinColumn(name = "item_id"),
+            inverseJoinColumns = @JoinColumn(name = "action_id")
     )
     private List<Action> actions = new ArrayList<>();
 
