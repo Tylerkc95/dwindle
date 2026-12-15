@@ -1,7 +1,11 @@
 package com.example.dwindle.contollers;
+import com.example.dwindle.dto.ItemDTO;
+import com.example.dwindle.dto.UserDTO;
+import com.example.dwindle.mappers.ItemMapper;
 import com.example.dwindle.models.Item;
+import com.example.dwindle.models.Project;
 import com.example.dwindle.models.User;
-import com.example.dwindle.repositories.ItemRepository;
+import com.example.dwindle.repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,28 +13,33 @@ import java.util.List;
 
 @RestController
 public class ItemController {
+
     @Autowired
     private ItemRepository itemRepository;
+    @Autowired
+    private ItemMapper itemMapper;
 
     @PostMapping("/items")
-    public Item createItem(@RequestBody Item item) {
-        return itemRepository.save(item);
+    public ItemDTO createItem(@RequestBody ItemDTO itemData) {
+        return itemMapper.toDto(itemRepository.save(itemMapper.toEntity(itemData)));
     }
 
     @GetMapping("/items")
-    public List<Item> getItems() {
-        return itemRepository.findAll();
+    public List<ItemDTO> getItems() {
+        return itemRepository.findAll().stream().map(item -> itemMapper.toDto(item))
+                .toList();
     }
 
     @GetMapping("/items/{id}")
-    public Item getItem(@PathVariable int id) {
-        return itemRepository.findById(id).orElse(null);
+    public ItemDTO getItem(@PathVariable int id) {
+        return itemMapper.toDto(itemRepository.findById(id).orElse(null));
     }
 
     @PutMapping("/items/{id}")
-    public Item updateItem(@PathVariable int id, @RequestBody Item item) {
+    public ItemDTO updateItem(@PathVariable int id, @RequestBody ItemDTO itemData) {
+        Item item = itemMapper.toEntity(itemData);
         item.setItemId(id);
-        return itemRepository.save(item);
+        return itemMapper.toDto(itemRepository.save(item));
     }
 
     @DeleteMapping("/items/{id}")
