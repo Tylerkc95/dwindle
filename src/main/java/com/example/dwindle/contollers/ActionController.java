@@ -1,4 +1,6 @@
 package com.example.dwindle.contollers;
+import com.example.dwindle.dto.ActionDTO;
+import com.example.dwindle.mappers.ActionMapper;
 import com.example.dwindle.models.Action;
 import com.example.dwindle.repositories.ActionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,26 +12,28 @@ import java.util.List;
 public class ActionController {
     @Autowired
     private ActionRepository actionRepository;
+    @Autowired
+    private ActionMapper actionMapper;
 
     @PostMapping("/actions")
-    public Action createAction(@RequestBody Action action) {
-        return actionRepository.save(action);
+    public ActionDTO createAction(@RequestBody Action action) {
+        return actionMapper.toDto(actionRepository.save(action));
     }
 
     @GetMapping("/actions")
-    public List<Action> getActions() {
-        return actionRepository.findAll();
+    public List<ActionDTO> getActions() {
+        return actionRepository.findAll().stream().map(actionMapper::toDto).toList();
     }
 
     @GetMapping("/actions/{id}")
-    public Action getAction(@PathVariable int id) {
-        return actionRepository.findById(id).orElse(null);
+    public ActionDTO getAction(@PathVariable int id) {
+        return actionMapper.toDto(actionRepository.findById(id).orElse(null));
     }
 
     @PutMapping("/actions/{id}")
-    public Action updateAction(@PathVariable int id, @RequestBody Action action) {
+    public ActionDTO updateAction(@PathVariable int id, @RequestBody Action action) {
         action.setActionId(id);
-        return actionRepository.save(action);
+        return actionMapper.toDto(actionRepository.save(action));
     }
 
     @DeleteMapping("/actions/{id}")

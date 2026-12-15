@@ -16,12 +16,6 @@ import java.util.List;
 
 @Component
 public class TagMapper {
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private ProjectRepository projectRepository;
-    @Autowired
-    private TagRepository tagRepository;
 
     public TagDTO toDto(Tag entity) {
         if (entity == null) return null;
