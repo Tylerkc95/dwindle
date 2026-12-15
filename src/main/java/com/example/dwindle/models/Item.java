@@ -63,12 +63,13 @@ public class Item {
 
     public Item() {}
 
-    public Item(String name, String progress, String description, User user, Project project) {
+    public Item(String name, String progress, String description, User user, Project project, List<Tag> tags) {
         this.name = name;
         this.progress = progress;
         this.description = description;
         this.user = user;
         this.project = project;
+        this.tags = tags;
     }
 
     public Integer getItemId() {
@@ -117,5 +118,21 @@ public class Item {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public List<Tag> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<Tag> tags) {
+        this.tags = tags;
+    }
+
+    public List<Action> getActions() {
+        return actions;
+    }
+
+    public void setActions(List<Action> actions) {
+        this.actions = actions;
     }
 }
