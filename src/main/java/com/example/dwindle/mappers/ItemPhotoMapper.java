@@ -3,7 +3,6 @@ package com.example.dwindle.mappers;
 import com.example.dwindle.dto.ItemPhotoDTO;
 import com.example.dwindle.models.Item;
 import com.example.dwindle.models.ItemPhoto;
-import com.example.dwindle.models.User;
 import com.example.dwindle.repositories.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
