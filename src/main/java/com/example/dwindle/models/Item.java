@@ -40,10 +40,6 @@ public class Item {
     private List<ItemPhoto> itemPhotos = new ArrayList<>();
 
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "item", orphanRemoval = true)
-    private List<Message> messages = new ArrayList<>();
-
-    @JsonIgnore
     @ManyToMany
     @JoinTable(
             name = "item_tags",
@@ -63,7 +59,7 @@ public class Item {
 
     public Item() {}
 
-    public Item(String name, String progress, String description, User user, Project project, List<Tag> tags, List<Action> actions) {
+    public Item(String name, String progress, String description, User user, Project project, List<Tag> tags, List<Action> actions, List<ItemPhoto> itemPhotos) {
         this.name = name;
         this.progress = progress;
         this.description = description;
@@ -71,6 +67,7 @@ public class Item {
         this.project = project;
         this.tags = tags;
         this.actions = actions;
+        this.itemPhotos = itemPhotos;
     }
 
     public Integer getItemId() {
@@ -135,5 +132,13 @@ public class Item {
 
     public void setActions(List<Action> actions) {
         this.actions = actions;
+    }
+
+    public List<ItemPhoto> getItemPhotos() {
+        return itemPhotos;
+    }
+
+    public void setItemPhotos(List<ItemPhoto> itemPhotos) {
+        this.itemPhotos = itemPhotos;
     }
 }
