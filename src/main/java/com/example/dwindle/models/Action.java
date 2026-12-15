@@ -22,8 +22,7 @@ public class Action {
     private List<Item> items = new ArrayList<>();
 
     public Action() {}
-    public Action(Integer actionId, String name) {
-        this.actionId = actionId;
+    public Action(String name) {
         this.name = name;
     }
 

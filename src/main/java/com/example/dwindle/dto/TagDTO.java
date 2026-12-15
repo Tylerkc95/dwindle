@@ -1,8 +1,5 @@
 package com.example.dwindle.dto;
 
-import com.example.dwindle.models.Item;
-import jakarta.persistence.*;
-
 public class TagDTO {
 
     private Integer tagId;
