@@ -3,13 +3,13 @@ package com.example.dwindle.dto;
 public class ItemPhotoDTO {
 
     private Integer photoId;
-    private Integer item;
+    private Integer itemId;
     private String photoUrl;
 
     public ItemPhotoDTO() {}
-    public ItemPhotoDTO(Integer photoId, Integer item, String photoUrl) {
+    public ItemPhotoDTO(Integer photoId, Integer itemId, String photoUrl) {
         this.photoId = photoId;
-        this.item = item;
+        this.itemId = itemId;
         this.photoUrl = photoUrl;
     }
 
@@ -21,12 +21,12 @@ public class ItemPhotoDTO {
         this.photoId = photoId;
     }
 
-    public Integer getItem() {
-        return item;
+    public Integer getItemId() {
+        return itemId;
     }
 
-    public void setItem(Integer item) {
-        this.item = item;
+    public void setItemId(Integer itemId) {
+        this.itemId = itemId;
     }
 
     public String getPhotoUrl() {
