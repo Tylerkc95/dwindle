@@ -35,6 +35,11 @@ public class ItemController {
         return itemMapper.toDto(itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found: " + id)));
     }
 
+    @GetMapping("/users/{userId}/items")
+    public List<ItemDTO> getItemsByUserId(@PathVariable int userId) {
+        return itemRepository.findByUserUserId(userId).stream().map(item -> itemMapper.toDto(item)).toList();
+    }
+
     @PutMapping("/items/{id}")
     public ItemDTO updateItem(@PathVariable int id, @RequestBody ItemDTO itemData) {
         Item item = itemMapper.toEntity(itemData);

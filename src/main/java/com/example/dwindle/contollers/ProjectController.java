@@ -1,7 +1,9 @@
 package com.example.dwindle.contollers;
 import com.example.dwindle.dto.ProjectDTO;
 import com.example.dwindle.mappers.ProjectMapper;
+import com.example.dwindle.models.Item;
 import com.example.dwindle.models.Project;
+import com.example.dwindle.repositories.ItemRepository;
 import com.example.dwindle.repositories.ProjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +14,8 @@ import java.util.List;
 public class ProjectController {
     @Autowired
     private ProjectRepository projectRepository;
+    @Autowired
+    ItemRepository itemRepository;
     @Autowired
     private ProjectMapper projectMapper;
 
@@ -41,6 +45,12 @@ public class ProjectController {
 
     @DeleteMapping("/projects/{id}")
     public void deleteProject(@PathVariable int id) {
+        Project project = projectRepository.findById(id).orElseThrow(() -> new RuntimeException("Project not found: " + id));
+        List<Item> items = itemRepository.findByProjectProjectId(id);
+        for (Item item : items) {
+            item.setProject(null);
+        }
+        itemRepository.saveAll(items);
         projectRepository.deleteById(id);
     }
 }
