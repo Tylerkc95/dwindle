@@ -1,5 +1,6 @@
 package com.example.dwindle.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
@@ -17,8 +18,8 @@ public class Action {
     @Column(name="name")
     private String name;
 
-    @JsonManagedReference
-    @ManyToMany(cascade = CascadeType.ALL, mappedBy = "actions")
+    @JsonIgnore
+    @ManyToMany(mappedBy = "actions")
     private List<Item> items = new ArrayList<>();
 
     public Action() {}
