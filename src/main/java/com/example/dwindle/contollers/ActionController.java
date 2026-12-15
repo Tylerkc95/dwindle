@@ -16,8 +16,8 @@ public class ActionController {
     private ActionMapper actionMapper;
 
     @PostMapping("/actions")
-    public ActionDTO createAction(@RequestBody Action action) {
-        return actionMapper.toDto(actionRepository.save(action));
+    public ActionDTO createAction(@RequestBody ActionDTO actionData) {
+        return actionMapper.toDto(actionRepository.save(actionMapper.toEntity(actionData)));
     }
 
     @GetMapping("/actions")
@@ -31,7 +31,8 @@ public class ActionController {
     }
 
     @PutMapping("/actions/{id}")
-    public ActionDTO updateAction(@PathVariable int id, @RequestBody Action action) {
+    public ActionDTO updateAction(@PathVariable int id, @RequestBody ActionDTO actionData) {
+        Action action = actionMapper.toEntity(actionData);
         action.setActionId(id);
         return actionMapper.toDto(actionRepository.save(action));
     }
