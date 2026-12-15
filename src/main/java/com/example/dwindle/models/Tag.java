@@ -22,8 +22,7 @@ public class Tag {
     private List<Item> items = new ArrayList<>();
 
     public Tag() {}
-    public Tag(Integer tagId, String name) {
-        this.tagId = tagId;
+    public Tag(String name) {
         this.name = name;
     }
 
