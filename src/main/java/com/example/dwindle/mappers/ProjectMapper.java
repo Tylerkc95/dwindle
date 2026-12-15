@@ -1,10 +1,8 @@
 package com.example.dwindle.mappers;
 
 import com.example.dwindle.dto.ProjectDTO;
-import com.example.dwindle.models.Item;
 import com.example.dwindle.models.Project;
 import com.example.dwindle.models.User;
-import com.example.dwindle.repositories.ProjectRepository;
 import com.example.dwindle.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

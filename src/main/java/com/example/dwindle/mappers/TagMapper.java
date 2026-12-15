@@ -1,18 +1,8 @@
 package com.example.dwindle.mappers;
 
-import com.example.dwindle.dto.ItemDTO;
 import com.example.dwindle.dto.TagDTO;
-import com.example.dwindle.models.Item;
-import com.example.dwindle.models.Project;
 import com.example.dwindle.models.Tag;
-import com.example.dwindle.models.User;
-import com.example.dwindle.repositories.ProjectRepository;
-import com.example.dwindle.repositories.TagRepository;
-import com.example.dwindle.repositories.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 public class TagMapper {
