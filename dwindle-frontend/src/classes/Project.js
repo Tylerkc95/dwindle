@@ -1,6 +1,6 @@
 export default class Project {
-    constructor(user,name) {
-    this.user = user;
+    constructor(projectId,name) {
+    this.projectId = projectId;
     this.name = name;
     }
 }
