@@ -9,7 +9,6 @@ import java.util.List;
 
 public class ItemDTO {
 
-    private Integer itemId;
     private Integer userId;
     private Integer projectId;
     private String name;
@@ -21,8 +20,7 @@ public class ItemDTO {
 
     public ItemDTO() {}
 
-    public ItemDTO(Integer itemId, Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds, List<Integer> actionIds, List<Integer> photoIds) {
-        this.itemId = itemId;
+    public ItemDTO(Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds, List<Integer> actionIds, List<Integer> photoIds) {
         this.name = name;
         this.progress = progress;
         this.description = description;
@@ -31,14 +29,6 @@ public class ItemDTO {
         this.photoIds = photoIds;
         this.userId = userId;
         this.projectId = projectId;
-    }
-
-    public Integer getItemId() {
-        return itemId;
-    }
-
-    public void setItemId(Integer itemId) {
-        this.itemId = itemId;
     }
 
     public Integer getUserId() {

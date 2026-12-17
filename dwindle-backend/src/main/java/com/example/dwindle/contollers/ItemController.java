@@ -20,31 +20,30 @@ public class ItemController {
     private ItemMapper itemMapper;
 
     @PostMapping("/items")
-    public ItemDTO createItem(@RequestBody ItemDTO itemData) {
-        return itemMapper.toDto(itemRepository.save(itemMapper.toEntity(itemData)));
+    public Item createItem(@RequestBody ItemDTO itemData) {
+        return itemRepository.save(itemMapper.toEntity(itemData));
     }
 
     @GetMapping("/items")
-    public List<ItemDTO> getItems() {
-        return itemRepository.findAll().stream().map(item -> itemMapper.toDto(item))
-                .toList();
+    public List<Item> getItems() {
+        return itemRepository.findAll();
     }
 
     @GetMapping("/items/{id}")
-    public ItemDTO getItem(@PathVariable int id) {
-        return itemMapper.toDto(itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found: " + id)));
+    public Item getItem(@PathVariable int id) {
+        return itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found: " + id));
     }
 
     @GetMapping("/users/{userId}/items")
-    public List<ItemDTO> getItemsByUserId(@PathVariable int userId) {
-        return itemRepository.findByUserUserId(userId).stream().map(item -> itemMapper.toDto(item)).toList();
+    public List<Item> getItemsByUserId(@PathVariable int userId) {
+        return itemRepository.findByUserUserId(userId);
     }
 
     @PutMapping("/items/{id}")
-    public ItemDTO updateItem(@PathVariable int id, @RequestBody ItemDTO itemData) {
+    public Item updateItem(@PathVariable int id, @RequestBody ItemDTO itemData) {
         Item item = itemMapper.toEntity(itemData);
         item.setItemId(id);
-        return itemMapper.toDto(itemRepository.save(item));
+        return itemRepository.save(item);
     }
 
     @DeleteMapping("/items/{id}")

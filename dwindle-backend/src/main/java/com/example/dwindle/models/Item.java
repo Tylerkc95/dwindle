@@ -35,11 +35,11 @@ public class Item {
     @Column(name = "description")
     private String description;
 
-    @JsonIgnore
+    @JsonManagedReference
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "item", orphanRemoval = true)
     private List<ItemPhoto> itemPhotos = new ArrayList<>();
 
-    @JsonIgnore
+    @JsonManagedReference
     @ManyToMany
     @JoinTable(
             name = "item_tags",
@@ -48,7 +48,7 @@ public class Item {
     )
     private List<Tag> tags = new ArrayList<>();
 
-    @JsonIgnore
+    @JsonManagedReference
     @ManyToMany
     @JoinTable(
             name = "item_actions",

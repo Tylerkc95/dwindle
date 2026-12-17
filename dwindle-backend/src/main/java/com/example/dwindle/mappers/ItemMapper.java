@@ -31,7 +31,6 @@ public class ItemMapper {
         List<Integer> photoIds = entity.getItemPhotos().stream().map(ItemPhoto::getPhotoId).toList();
 
         return new ItemDTO(
-                entity.getItemId(),
                 entity.getUser().getUserId(),
                 projectId,
                 entity.getName(),
