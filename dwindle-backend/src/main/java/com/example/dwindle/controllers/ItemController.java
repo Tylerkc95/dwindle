@@ -1,10 +1,7 @@
-package com.example.dwindle.contollers;
+package com.example.dwindle.controllers;
 import com.example.dwindle.dto.ItemDTO;
-import com.example.dwindle.dto.UserDTO;
 import com.example.dwindle.mappers.ItemMapper;
 import com.example.dwindle.models.Item;
-import com.example.dwindle.models.Project;
-import com.example.dwindle.models.User;
 import com.example.dwindle.repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

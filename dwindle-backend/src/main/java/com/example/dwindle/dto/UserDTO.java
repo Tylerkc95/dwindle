@@ -5,15 +5,13 @@ public class UserDTO {
     private Integer userId;
     private String email;
     private String name;
-    private String preferences;
 
     public UserDTO() {}
 
-    public UserDTO(Integer userId, String email, String name, String preferences) {
+    public UserDTO(Integer userId, String email, String name) {
         this.userId = userId;
         this.email = email;
         this.name = name;
-        this.preferences = preferences;
     }
 
     public Integer getUserId() {
@@ -40,11 +38,4 @@ public class UserDTO {
         this.name = name;
     }
 
-    public String getPreferences() {
-        return preferences;
-    }
-
-    public void setPreferences(String preferences) {
-        this.preferences = preferences;
-    }
 }

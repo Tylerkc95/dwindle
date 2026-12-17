@@ -20,9 +20,6 @@ public class User {
     @Column(name="name")
     private String name;
 
-    @Column(name="preferences")
-    private String preferences;
-
     @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
     private List<Item> items = new ArrayList<>();
@@ -32,10 +29,9 @@ public class User {
     private List<Project> projects = new ArrayList<>();
 
     public User() {}
-    public User(String email, String name, String preferences) {
+    public User(String email, String name) {
         this.email = email;
         this.name = name;
-        this.preferences = preferences;
     }
 
     public Integer getUserId() {
@@ -60,14 +56,6 @@ public class User {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getPreferences() {
-        return preferences;
-    }
-
-    public void setPreferences(String preferences) {
-        this.preferences = preferences;
     }
 
     public List<Item> getItems() {

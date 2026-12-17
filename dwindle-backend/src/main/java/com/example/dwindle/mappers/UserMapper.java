@@ -15,8 +15,7 @@ public class UserMapper {
         return new UserDTO(
                 entity.getUserId(),
                 entity.getEmail(),
-                entity.getName(),
-                entity.getPreferences()
+                entity.getName()
         );
     }
 
@@ -25,8 +24,7 @@ public class UserMapper {
 
         return new User(
                 dto.getEmail(),
-                dto.getName(),
-                dto.getPreferences()
+                dto.getName()
         );
     }
 }

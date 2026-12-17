@@ -1,4 +1,4 @@
-package com.example.dwindle.contollers;
+package com.example.dwindle.controllers;
 import com.example.dwindle.dto.UserDTO;
 import com.example.dwindle.mappers.UserMapper;
 import com.example.dwindle.models.User;
@@ -14,8 +14,6 @@ public class UserController {
     private UserRepository userRepository;
     @Autowired
     private UserMapper userMapper;
-
-    // @RequestMapping("/users")
 
     @PostMapping("/users")
     public UserDTO createUser(@RequestBody UserDTO userData) {

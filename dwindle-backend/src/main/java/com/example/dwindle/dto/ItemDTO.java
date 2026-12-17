@@ -9,20 +9,20 @@ public class ItemDTO {
     private Integer projectId;
     private String name;
     private String progress;
+    private String tag;
+    private String action;
     private String description;
-    private List<Integer> tagIds = new ArrayList<>();
-    private List<Integer> actionIds = new ArrayList<>();
 
     public ItemDTO() {}
 
-    public ItemDTO(Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds, List<Integer> actionIds) {
+    public ItemDTO(Integer userId, Integer projectId, String name, String progress, String description, String tag, String action) {
+        this.userId = userId;
+        this.projectId = projectId;
         this.name = name;
         this.progress = progress;
         this.description = description;
-        this.tagIds = tagIds;
-        this.actionIds = actionIds;
-        this.userId = userId;
-        this.projectId = projectId;
+        this.tag = tag;
+        this.action = action;
     }
 
     public Integer getUserId() {
@@ -57,28 +57,31 @@ public class ItemDTO {
         this.progress = progress;
     }
 
+
+
+
+    public String getTag() {
+        return tag;
+    }
+
+    public void setTag(String tag) {
+        this.tag = tag;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public void setAction(String action) {
+        this.action = action;
+    }
+
     public String getDescription() {
         return description;
     }
 
     public void setDescription(String description) {
         this.description = description;
-    }
 
-    public List<Integer> getTagIds() {
-        return tagIds;
-    }
-
-    public void setTagIds(List<Integer> tagIds) {
-        this.tagIds = tagIds;
-    }
-
-    public List<Integer> getActionIds() {
-        return actionIds;
-    }
-
-    public void setActionIds(List<Integer> actionIds) {
-        this.actionIds = actionIds;
-    }
-
+}
 }

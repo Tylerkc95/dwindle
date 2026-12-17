@@ -1,4 +1,4 @@
-package com.example.dwindle.contollers;
+package com.example.dwindle.controllers;
 import com.example.dwindle.dto.ProjectDTO;
 import com.example.dwindle.mappers.ProjectMapper;
 import com.example.dwindle.models.Item;

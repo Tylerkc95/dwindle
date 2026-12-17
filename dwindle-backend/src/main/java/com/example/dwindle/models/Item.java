@@ -32,37 +32,25 @@ public class Item {
     @Column(name = "progress")
     private String progress;
 
+    @Column(name = "tag")
+    private String tag;
+
+    @Column(name = "action")
+    private String action;
+
     @Column(name = "description")
     private String description;
 
-    @JsonManagedReference
-    @ManyToMany
-    @JoinTable(
-            name = "item_tags",
-            joinColumns = @JoinColumn(name = "item_id"),
-            inverseJoinColumns = @JoinColumn(name = "tag_id")
-    )
-    private List<Tag> tags = new ArrayList<>();
-
-    @JsonManagedReference
-    @ManyToMany
-    @JoinTable(
-            name = "item_actions",
-            joinColumns = @JoinColumn(name = "item_id"),
-            inverseJoinColumns = @JoinColumn(name = "action_id")
-    )
-    private List<Action> actions = new ArrayList<>();
-
     public Item() {}
 
-    public Item(String name, String progress, String description, User user, Project project, List<Tag> tags, List<Action> actions) {
+    public Item(User user, Project project, String name, String progress, String tag, String action, String description) {
+        this.user = user;
+        this.project = project;
         this.name = name;
         this.progress = progress;
         this.description = description;
-        this.user = user;
-        this.project = project;
-        this.tags = tags;
-        this.actions = actions;
+        this.tag = tag;
+        this.action = action;
     }
 
     public Integer getItemId() {
@@ -113,20 +101,20 @@ public class Item {
         this.user = user;
     }
 
-    public List<Tag> getTags() {
-        return tags;
+    public String getTag() {
+        return tag;
     }
 
-    public void setTags(List<Tag> tags) {
-        this.tags = tags;
+    public void setTag(String tag) {
+        this.tag = tag;
     }
 
-    public List<Action> getActions() {
-        return actions;
+    public String getAction() {
+        return action;
     }
 
-    public void setActions(List<Action> actions) {
-        this.actions = actions;
+    public void setAction(String action) {
+        this.action = action;
     }
 
 }
