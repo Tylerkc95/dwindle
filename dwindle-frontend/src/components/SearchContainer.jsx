@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useState, use } from "react";
+import { DataContext } from "../context/DataContext.jsx";
 import searchIcon from "../images/magnifying-glass-solid-full.svg";
 import xIcon from "../images/x-solid-full.svg";
 
-const SearchContainer = ({ setOverlayMenuData, itemData }) => {
+const SearchContainer = ({ setOverlayMenuData }) => {
+  const { allItems } = use(DataContext);
   const [query, setQuery] = useState("");
 
   const searchResults =
     query.trim().length !== 0
-      ? itemData.filter((item) =>
+      ? allItems.filter((item) =>
           item.name.trim().toLowerCase().includes(query.trim().toLowerCase()),
         )
       : [];
@@ -40,7 +42,7 @@ const SearchContainer = ({ setOverlayMenuData, itemData }) => {
             ? "No items match your search"
             : searchResults.map((item, index) => (
                 <li
-                  key={item.name + index}
+                  key={item.itemId}
                   className="search-result"
                   onClick={() => (
                     setOverlayMenuData((prevData) => ({

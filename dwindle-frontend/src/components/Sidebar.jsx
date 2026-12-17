@@ -4,7 +4,7 @@ import SearchContainer from "./SearchContainer";
 import ItemDisplay from "./ItemDisplay";
 import settingsIcon from "../images/gear-solid-full.svg";
 
-const Sidebar = ({ setOverlayMenuData, itemData, viewBy, setViewBy }) => {
+const Sidebar = ({ setOverlayMenuData, viewBy, setViewBy }) => {
   const [sidebarType, setSidebarType] = useState("item-nav");
 
   return (
@@ -19,7 +19,6 @@ const Sidebar = ({ setOverlayMenuData, itemData, viewBy, setViewBy }) => {
         <main>
           <SearchContainer
             setOverlayMenuData={setOverlayMenuData}
-            itemData={itemData}
           />
           <hr />
           <div id="list-view-container">
@@ -38,7 +37,6 @@ const Sidebar = ({ setOverlayMenuData, itemData, viewBy, setViewBy }) => {
             </select>
             <ItemDisplay
               setOverlayMenuData={setOverlayMenuData}
-              itemData={itemData}
               viewBy={viewBy}
               displayType="list"
             />
