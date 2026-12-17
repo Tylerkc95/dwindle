@@ -1,12 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import "./Dashboard.css";
 import NewItemButton from "../components/NewItemButton.jsx";
 import OverlayMenu from "../components/Overlay Menu/OverlayMenu.jsx";
 import OverlayAlert from "../components/Overlay Alert/OverlayAlert.jsx";
 import ItemDisplay from "../components/ItemDisplay.jsx";
 import Sidebar from "../components/Sidebar.jsx";
+import { DataContext } from "../context/DataContext.jsx";
 
 const Dashboard = () => {
+  const { isLoading } = use(DataContext);
+
   const [overlayMenuData, setOverlayMenuData] = useState({
     menuVisibility: false,
     menuType: "",
@@ -79,7 +82,9 @@ const Dashboard = () => {
       )}
 
       <main id="view-pane" className="pane">
-        {itemData.length == 0 ? (
+        {isLoading ? (
+          "Loading..."
+        ) : itemData.length == 0 ? (
           "You have no items saved."
         ) : (
           <ItemDisplay
