@@ -20,15 +20,12 @@ public class ItemMapper {
     private TagRepository tagRepository;
     @Autowired
     private ActionRepository actionRepository;
-    @Autowired
-    private ItemPhotoRepository itemPhotoRepository;
 
     public ItemDTO toDto(Item entity) {
         if (entity == null) return null;
         Integer projectId = entity.getProject() != null ? entity.getProject().getProjectId() : null;
         List<Integer> tagIds = entity.getTags().stream().map(Tag::getTagId).toList();
         List<Integer> actionIds = entity.getActions().stream().map(Action::getActionId).toList();
-        List<Integer> photoIds = entity.getItemPhotos().stream().map(ItemPhoto::getPhotoId).toList();
 
         return new ItemDTO(
                 entity.getUser().getUserId(),
@@ -37,8 +34,7 @@ public class ItemMapper {
                 entity.getProgress(),
                 entity.getDescription(),
                 tagIds,
-                actionIds,
-                photoIds
+                actionIds
         );
     }
 
@@ -54,9 +50,6 @@ public class ItemMapper {
         List<Action> actions = dto.getActionIds()!= null
                 ? dto.getActionIds().stream().map(actionId -> actionRepository.findById(actionId).orElseThrow(() -> new RuntimeException("Action not found: " + actionId))).toList()
                 : new ArrayList<>();
-        List<ItemPhoto> itemPhotos = dto.getPhotoIds()!= null
-                ? dto.getPhotoIds().stream().map(photoId -> itemPhotoRepository.findById(photoId).orElseThrow(() -> new RuntimeException("ItemPhoto not found: " + photoId))).toList()
-                : new ArrayList<>();
         return new Item(
                 dto.getName(),
                 dto.getProgress(),
@@ -64,8 +57,7 @@ public class ItemMapper {
                 user,
                 project,
                 tags,
-                actions,
-                itemPhotos
+                actions
         );
     }
 }

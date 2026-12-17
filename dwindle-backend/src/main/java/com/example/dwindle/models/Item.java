@@ -36,10 +36,6 @@ public class Item {
     private String description;
 
     @JsonManagedReference
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "item", orphanRemoval = true)
-    private List<ItemPhoto> itemPhotos = new ArrayList<>();
-
-    @JsonManagedReference
     @ManyToMany
     @JoinTable(
             name = "item_tags",
@@ -59,7 +55,7 @@ public class Item {
 
     public Item() {}
 
-    public Item(String name, String progress, String description, User user, Project project, List<Tag> tags, List<Action> actions, List<ItemPhoto> itemPhotos) {
+    public Item(String name, String progress, String description, User user, Project project, List<Tag> tags, List<Action> actions) {
         this.name = name;
         this.progress = progress;
         this.description = description;
@@ -67,7 +63,6 @@ public class Item {
         this.project = project;
         this.tags = tags;
         this.actions = actions;
-        this.itemPhotos = itemPhotos;
     }
 
     public Integer getItemId() {
@@ -134,11 +129,4 @@ public class Item {
         this.actions = actions;
     }
 
-    public List<ItemPhoto> getItemPhotos() {
-        return itemPhotos;
-    }
-
-    public void setItemPhotos(List<ItemPhoto> itemPhotos) {
-        this.itemPhotos = itemPhotos;
-    }
 }

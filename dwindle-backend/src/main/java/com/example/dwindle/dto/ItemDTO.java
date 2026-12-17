@@ -1,9 +1,5 @@
 package com.example.dwindle.dto;
 
-import com.example.dwindle.models.*;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,17 +12,15 @@ public class ItemDTO {
     private String description;
     private List<Integer> tagIds = new ArrayList<>();
     private List<Integer> actionIds = new ArrayList<>();
-    private List<Integer> photoIds = new ArrayList<>();
 
     public ItemDTO() {}
 
-    public ItemDTO(Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds, List<Integer> actionIds, List<Integer> photoIds) {
+    public ItemDTO(Integer userId, Integer projectId, String name, String progress, String description, List<Integer> tagIds, List<Integer> actionIds) {
         this.name = name;
         this.progress = progress;
         this.description = description;
         this.tagIds = tagIds;
         this.actionIds = actionIds;
-        this.photoIds = photoIds;
         this.userId = userId;
         this.projectId = projectId;
     }
@@ -85,14 +79,6 @@ public class ItemDTO {
 
     public void setActionIds(List<Integer> actionIds) {
         this.actionIds = actionIds;
-    }
-
-    public List<Integer> getPhotoIds() {
-        return photoIds;
-    }
-
-    public void setPhotoIds(List<Integer> photoIds) {
-        this.photoIds = photoIds;
     }
 
 }
