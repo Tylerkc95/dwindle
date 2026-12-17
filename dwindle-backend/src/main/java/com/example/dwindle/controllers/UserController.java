@@ -22,15 +22,13 @@ public class UserController {
     }
 
     @GetMapping("/users")
-    public List<UserDTO> getUsers() {
-        return userRepository.findAll().stream().map(userMapper::toDto)
-                .toList();
+    public List<User> getUsers() {
+        return userRepository.findAll();
     }
 
     @GetMapping("/users/{id}")
-    public UserDTO getUser(@PathVariable int id) {
-        return userRepository.findById(id).map(userMapper::toDto)
-                .orElseThrow(() -> new RuntimeException("User not found: " + id));
+    public User getUser(@PathVariable int id) {
+        return userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found: " + id));
     }
 
     @PutMapping("/users/{id}")

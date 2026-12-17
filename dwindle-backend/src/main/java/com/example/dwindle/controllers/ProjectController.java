@@ -26,13 +26,13 @@ public class ProjectController {
     }
 
     @GetMapping("/projects")
-    public List<ProjectDTO> getProjects() {
-        return projectRepository.findAll().stream().map(projectMapper::toDto).toList();
+    public List<Project> getProjects() {
+        return projectRepository.findAll();
     }
 
     @GetMapping("/projects/{id}")
-    public ProjectDTO getProject(@PathVariable int id) {
-        return projectMapper.toDto(projectRepository.findById(id).orElseThrow(() -> new RuntimeException("Project not found: " + id)));
+    public Project getProject(@PathVariable int id) {
+        return projectRepository.findById(id).orElseThrow(() -> new RuntimeException("Project not found: " + id));
     }
 
     @PutMapping("/projects/{id}")

@@ -17,14 +17,14 @@ public class Project {
     private Integer projectId;
 
     @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
     @Column(name="name")
     private String name;
 
-    @JsonIgnore
+    @JsonBackReference
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "project")
     private List<Item> items = new ArrayList<>();
 
