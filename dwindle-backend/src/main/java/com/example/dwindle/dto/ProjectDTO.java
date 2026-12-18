@@ -7,8 +7,7 @@ public class ProjectDTO {
 
     public ProjectDTO() {}
 
-    public ProjectDTO(Integer projectId, Integer userId, String name) {
-        this.projectId = projectId;
+    public ProjectDTO(Integer userId, String name) {
         this.userId = userId;
         this.name = name;
     }

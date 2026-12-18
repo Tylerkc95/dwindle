@@ -17,7 +17,6 @@ public class ProjectMapper {
         if (entity == null) return null;
 
         return new ProjectDTO(
-                entity.getProjectId(),
                 entity.getUser().getUserId(),
                 entity.getName()
         );

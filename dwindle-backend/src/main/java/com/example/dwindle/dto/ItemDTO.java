@@ -1,12 +1,9 @@
 package com.example.dwindle.dto;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class ItemDTO {
 
     private Integer userId;
-    private Integer projectId;
+    private String projectName;
     private String name;
     private String progress;
     private String tag;
@@ -15,9 +12,9 @@ public class ItemDTO {
 
     public ItemDTO() {}
 
-    public ItemDTO(Integer userId, Integer projectId, String name, String progress, String description, String tag, String action) {
+    public ItemDTO(Integer userId, String projectName, String name, String progress, String description, String tag, String action) {
         this.userId = userId;
-        this.projectId = projectId;
+        this.projectName = projectName;
         this.name = name;
         this.progress = progress;
         this.description = description;
@@ -33,12 +30,12 @@ public class ItemDTO {
         this.userId = userId;
     }
 
-    public Integer getProjectId() {
-        return projectId;
+    public String getProjectName() {
+        return projectName;
     }
 
-    public void setProjectId(Integer projectId) {
-        this.projectId = projectId;
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
     }
 
     public String getName() {
@@ -56,8 +53,6 @@ public class ItemDTO {
     public void setProgress(String progress) {
         this.progress = progress;
     }
-
-
 
 
     public String getTag() {

@@ -25,7 +25,7 @@ const About = () => {
 
           <div id="about-buttons">
             <Link to="/dashboard">
-              <button>Dashbaord</button>
+              <button>Dashboard</button>
             </Link>
             <Link to="/">
               <button>Home</button>

@@ -15,7 +15,7 @@ public class ProjectController {
     @Autowired
     private ProjectRepository projectRepository;
     @Autowired
-    ItemRepository itemRepository;
+    private ItemRepository itemRepository;
     @Autowired
     private ProjectMapper projectMapper;
 
