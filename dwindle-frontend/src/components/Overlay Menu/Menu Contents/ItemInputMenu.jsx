@@ -1,11 +1,14 @@
-import { useState, useEffect } from "react";
-import { Item } from "../../../data/item-data";
+import { useState, useEffect, use } from "react";
+import ItemDTO from "../../../classes/ItemDTO";
+import { DataContext } from "../../../context/DataContext";
 
 const ItemInputMenu = ({
   overlayMenuData,
   setOverlayMenuData,
   setItemData,
 }) => {
+  const { fetchItems, fetchProjects } = use(DataContext);
+
   const menuType = overlayMenuData.menuType;
   const currentItem = overlayMenuData.menuItem;
   const [formData, setFormData] = useState({
@@ -25,7 +28,7 @@ const ItemInputMenu = ({
       setFormData((prevData) => ({
         ...prevData,
         name: currentItem.name,
-        project: currentItem.project,
+        project: currentItem.project.name,
         progress: currentItem.progress,
         tag: currentItem.tag,
         action: currentItem.action,
@@ -68,70 +71,106 @@ const ItemInputMenu = ({
     }));
   };
 
-  const saveItem = () => {
-    // Validates that a name has been entered
-    if (formData.name === "") {
-      return setFormData((prevData) => ({ ...prevData, error: true }));
-    } else {
-      setFormData((prevData) => ({ ...prevData, error: false }));
+  const saveNewItem = async (newItemDTO) => {
+    try {
+      const response = await fetch("http://localhost:8080/items", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newItemDTO),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(
+          errorData.message || "ERROR: Status " + response.status,
+        );
+      }
+
+      const savedItem = await response.json();
+
+      await fetchItems();
+      await fetchProjects();
+
+      resetFormData();
+      resetOverlayMenuData();
+    } catch (error) {
+      console.error(error.message);
     }
+  };
 
-    const progress = formData.progress === "" ? "To-Do" : formData.progress;
-
-    const itemDetails = [
-      formData.name,
+  const handleSubmit = (event) => {
+    const itemDTO = new ItemDTO(
+      1, //hard-coded user ID until Auth is implemented
       formData.project,
-      progress,
+      formData.name,
+      formData.progress,
       formData.tag,
       formData.action,
       formData.description,
-      formData.image,
-    ];
+    );
 
-    const itemToSave = new Item(...itemDetails);
-
-    if (menuType === "new-item") {
-      setItemData((prevItems) => [...prevItems, itemToSave]);
-    } else if (menuType === "edit-item") {
-      setItemData((prevItems) =>
-        prevItems.toSpliced(prevItems.indexOf(currentItem), 1, itemToSave),
-      );
+    if (!itemDTO.isValid()) {
+      return setFormData((prevData) => ({ ...prevData, error: true }));
+    } else {
+      saveNewItem(itemDTO);
     }
-
-    setOverlayMenuData((prevData) => ({
-      ...prevData,
-      menuType: "item-details", // also sets menuType = "item-details"
-      menuItem: itemToSave, // also sets currentItem = itemToSave
-    }));
   };
 
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const fr = new FileReader();
+  // const saveItem = () => {
+  //   // Validates that a name has been entered
+  //   if (formData.name === "") {
+  //     return setFormData((prevData) => ({ ...prevData, error: true }));
+  //   } else {
+  //     setFormData((prevData) => ({ ...prevData, error: false }));
+  //   }
 
-    fr.onload = () => {
-      setFormData((prevData) => ({ ...prevData, image: fr.result }));
-    };
-    fr.readAsDataURL(file);
-  };
+  //   const progress = formData.progress === "" ? "To-Do" : formData.progress;
+
+  //   const itemDetails = [
+  //     formData.name,
+  //     formData.project,
+  //     progress,
+  //     formData.tag,
+  //     formData.action,
+  //     formData.description,
+  //     formData.image,
+  //   ];
+
+  //   const itemToSave = new Item(...itemDetails);
+
+  //   if (menuType === "new-item") {
+  //     setItemData((prevItems) => [...prevItems, itemToSave]);
+  //   } else if (menuType === "edit-item") {
+  //     setItemData((prevItems) =>
+  //       prevItems.toSpliced(prevItems.indexOf(currentItem), 1, itemToSave),
+  //     );
+  //   }
+
+  //   setOverlayMenuData((prevData) => ({
+  //     ...prevData,
+  //     menuType: "item-details", // also sets menuType = "item-details"
+  //     menuItem: itemToSave, // also sets currentItem = itemToSave
+  //   }));
+  // };
+
+  // const handleImageUpload = (e) => {
+  //   const file = e.target.files[0];
+  //   if (!file) return;
+  //   const fr = new FileReader();
+
+  //   fr.onload = () => {
+  //     setFormData((prevData) => ({ ...prevData, image: fr.result }));
+  //   };
+  //   fr.readAsDataURL(file);
+  // };
 
   return (
     <>
       <div className="overlay-backdrop"></div>
       <div className="overlay-menu">
         <div className="overlay-left">
-          <input
-            type="file"
-            name="image-upload"
-            accept="image/*"
-            onChange={handleImageUpload}
-          />
-          <img
-            className="overlay-item-pic"
-            src={formData.image}
-            alt="Image upload preview"
-          />
           {formData.error && <span>Item must have a name!</span>}
           <input
             id="item-name-input"
@@ -167,7 +206,7 @@ const ItemInputMenu = ({
             >
               Cancel
             </button>
-            <button onClick={() => saveItem()}>
+            <button onClick={() => handleSubmit()}>
               {menuType === "edit-item" ? "Update Item" : "Save Item"}
             </button>
           </div>
