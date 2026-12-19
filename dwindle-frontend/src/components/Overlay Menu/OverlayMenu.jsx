@@ -6,8 +6,6 @@ const OverlayMenu = ({
   setOverlayMenuData,
   overlayAlertData,
   setOverlayAlertData,
-  itemData,
-  setItemData,
 }) => {
   const menuType = overlayMenuData.menuType;
 

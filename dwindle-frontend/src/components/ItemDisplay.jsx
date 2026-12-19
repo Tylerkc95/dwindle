@@ -68,7 +68,7 @@ const ItemDisplay = ({ setOverlayMenuData, viewBy, displayType }) => {
   if (viewBy === "all-items") {
     return (
       <div key="all-items" className={itemContainerClass}>
-        {allItems.map((item, index) => (
+        {allItems.map((item) => (
           <ItemElement
             key={item.itemId}
             item={item}
@@ -95,7 +95,7 @@ const ItemDisplay = ({ setOverlayMenuData, viewBy, displayType }) => {
             <ul className={itemContainerClass}>
               {allItems
                 .filter((item) => getAttributeValue(item, viewBy) === option)
-                .map((item, index) => (
+                .map((item) => (
                   <ItemElement
                     key={item.itemId}
                     item={item}

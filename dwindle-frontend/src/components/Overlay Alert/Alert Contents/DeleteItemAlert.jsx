@@ -5,17 +5,10 @@ const DeleteItemAlert = ({
   overlayMenuData,
   setOverlayMenuData,
   setOverlayAlertData,
-  setItemData,
 }) => {
   const currentItem = overlayMenuData.menuItem;
 
   const { fetchItems, fetchProjects } = use(DataContext);
-
-  // function deleteItem() {
-  //   setItemData((prevData) =>
-  //     prevData.toSpliced(prevData.indexOf(currentItem), 1),
-  //   );
-  // }
 
   const deleteCategory = async (id) => {
     try {
@@ -36,21 +29,6 @@ const DeleteItemAlert = ({
       }
     } catch (error) {
       console.error(error.message);
-    } finally {
-      // TODO: Use toast or banner to notify user of success or failure
-    }
-  };
-
-  const handleDelete = (id) => {
-    let confirmed = confirm(`
-                Are you sure you want to delete this record?
-                
-                Category: ${
-                  currentCategories.find((category) => category.id == id).title
-                }
-                `);
-    if (confirmed) {
-      deleteCategory(id);
     }
   };
 

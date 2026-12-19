@@ -5,9 +5,7 @@ import { DataContext } from "../../../context/DataContext";
 const ItemInputMenu = ({
   overlayMenuData,
   setOverlayMenuData,
-  overlayAlertData,
   setOverlayAlertData,
-  setItemData,
 }) => {
   const { fetchItems, fetchProjects } = use(DataContext);
 
@@ -20,7 +18,6 @@ const ItemInputMenu = ({
     tag: "",
     action: "",
     description: "",
-    image: null,
     error: false,
   });
 
@@ -35,7 +32,6 @@ const ItemInputMenu = ({
         tag: currentItem.tag,
         action: currentItem.action,
         description: currentItem.description,
-        image: currentItem.image,
       }));
     } else if (menuType === "new-item") {
       resetFormData();
@@ -59,7 +55,6 @@ const ItemInputMenu = ({
       tag: "",
       action: "",
       description: "",
-      image: null,
       error: false,
     }));
   };
@@ -140,54 +135,6 @@ const ItemInputMenu = ({
       saveItem(itemDTO);
     }
   };
-
-  // const saveItem = () => {
-  //   // Validates that a name has been entered
-  //   if (formData.name === "") {
-  //     return setFormData((prevData) => ({ ...prevData, error: true }));
-  //   } else {
-  //     setFormData((prevData) => ({ ...prevData, error: false }));
-  //   }
-
-  //   const progress = formData.progress === "" ? "To-Do" : formData.progress;
-
-  //   const itemDetails = [
-  //     formData.name,
-  //     formData.project,
-  //     progress,
-  //     formData.tag,
-  //     formData.action,
-  //     formData.description,
-  //     formData.image,
-  //   ];
-
-  //   const itemToSave = new Item(...itemDetails);
-
-  //   if (menuType === "new-item") {
-  //     setItemData((prevItems) => [...prevItems, itemToSave]);
-  //   } else if (menuType === "edit-item") {
-  //     setItemData((prevItems) =>
-  //       prevItems.toSpliced(prevItems.indexOf(currentItem), 1, itemToSave),
-  //     );
-  //   }
-
-  //   setOverlayMenuData((prevData) => ({
-  //     ...prevData,
-  //     menuType: "item-details", // also sets menuType = "item-details"
-  //     menuItem: itemToSave, // also sets currentItem = itemToSave
-  //   }));
-  // };
-
-  // const handleImageUpload = (e) => {
-  //   const file = e.target.files[0];
-  //   if (!file) return;
-  //   const fr = new FileReader();
-
-  //   fr.onload = () => {
-  //     setFormData((prevData) => ({ ...prevData, image: fr.result }));
-  //   };
-  //   fr.readAsDataURL(file);
-  // };
 
   return (
     <>

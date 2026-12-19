@@ -10,12 +10,6 @@ const OverlayAlert = ({
 }) => {
   const alertType = overlayAlertData.alertType;
 
-  function deleteItem() {
-    setItemData((prevData) =>
-      prevData.toSpliced(prevData.indexOf(overlayMenuData.menuItem), 1),
-    );
-  }
-
   // Overlay alert contents if user tries to delete an item
   if (alertType === "delete-item") {
     return (
@@ -28,35 +22,7 @@ const OverlayAlert = ({
         setItemData={setItemData}
       />
     );
-    // Overlay alert contents if user tries to upload an image that's too large
-  } else if (alertType === "storage-limit-reached") {
-    return (
-      <>
-        <div className="overlay-backdrop"></div>
-        <div className="overlay-alert">
-          Local storage limit exceeded. Item not saved.
-          <div className="overlay-alert-buttons">
-            <button
-              onClick={() => (
-                setOverlayAlertData((prevData) => ({
-                  ...prevData,
-                  alertVisibility: false,
-                  alertType: "",
-                })),
-                setOverlayMenuData((prevData) => ({
-                  ...prevData,
-                  menuVisibility: false,
-                  menuType: "",
-                })),
-                deleteItem()
-              )}
-            >
-              Okay
-            </button>
-          </div>
-        </div>
-      </>
-    );
+    
   } else if (alertType === "error") {
     return (
       <>
