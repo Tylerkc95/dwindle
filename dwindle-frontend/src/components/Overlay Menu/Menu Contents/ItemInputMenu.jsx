@@ -28,7 +28,7 @@ const ItemInputMenu = ({
       setFormData((prevData) => ({
         ...prevData,
         name: currentItem.name,
-        project: currentItem.project.name,
+        project: currentItem.project?.name,
         progress: currentItem.progress,
         tag: currentItem.tag,
         action: currentItem.action,
@@ -71,10 +71,22 @@ const ItemInputMenu = ({
     }));
   };
 
-  const saveNewItem = async (newItemDTO) => {
+  const saveItem = async (newItemDTO) => {
+    let method = null;
+    let param = "";
+
+    if (menuType === "edit-item") {
+      method = "PUT";
+      param = "/" + currentItem.itemId;
+    } else if (menuType === "new-item") {
+      method = "POST";
+    }
+
+    const url = "http://localhost:8080/items" + param;
+
     try {
-      const response = await fetch("http://localhost:8080/items", {
-        method: "POST",
+      const response = await fetch(url, {
+        method: method,
         headers: {
           "Content-Type": "application/json",
         },
@@ -93,8 +105,11 @@ const ItemInputMenu = ({
       await fetchItems();
       await fetchProjects();
 
-      resetFormData();
-      resetOverlayMenuData();
+      setOverlayMenuData((prevData) => ({
+        ...prevData,
+        menuType: "item-details", // also sets menuType = "item-details"
+        menuItem: savedItem, // also sets currentItem = savedItem
+      }));
     } catch (error) {
       console.error(error.message);
     }
@@ -114,7 +129,7 @@ const ItemInputMenu = ({
     if (!itemDTO.isValid()) {
       return setFormData((prevData) => ({ ...prevData, error: true }));
     } else {
-      saveNewItem(itemDTO);
+      saveItem(itemDTO);
     }
   };
 
