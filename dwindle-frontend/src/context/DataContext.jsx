@@ -44,6 +44,7 @@ export const DataContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.error(error.message);
+      throw error
     } finally {
       setAllItems(items);
       setCurrentItems(items);

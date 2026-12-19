@@ -20,6 +20,7 @@ const Dashboard = () => {
     alertVisibility: false,
     alertType: "",
     alertItem: "",
+    errorMessage:"",
   });
 
   const [viewBy, setViewBy] = useState("all-items");

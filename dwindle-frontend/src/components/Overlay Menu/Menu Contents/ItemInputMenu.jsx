@@ -5,6 +5,8 @@ import { DataContext } from "../../../context/DataContext";
 const ItemInputMenu = ({
   overlayMenuData,
   setOverlayMenuData,
+  overlayAlertData,
+  setOverlayAlertData,
   setItemData,
 }) => {
   const { fetchItems, fetchProjects } = use(DataContext);
@@ -112,6 +114,12 @@ const ItemInputMenu = ({
       }));
     } catch (error) {
       console.error(error.message);
+      setOverlayAlertData((prevData) => ({
+        ...prevData,
+        alertVisibility: true,
+        alertType: "error",
+        errorMessage: error.message,
+      }));
     }
   };
 

@@ -28,8 +28,8 @@ const OverlayMenu = ({
       <ItemInputMenu
         overlayMenuData={overlayMenuData}
         setOverlayMenuData={setOverlayMenuData}
-        itemData={itemData}
-        setItemData={setItemData}
+        overlayAlertData={overlayAlertData}
+        setOverlayAlertData={setOverlayAlertData}
       />
     );
   }

@@ -57,6 +57,32 @@ const OverlayAlert = ({
         </div>
       </>
     );
+  } else if (alertType === "error") {
+    return (
+      <>
+        <div className="overlay-backdrop"></div>
+        <div className="overlay-alert">
+          <h3>Something went wrong</h3>
+
+          <p>{overlayAlertData.errorMessage}</p>
+
+          <div className="overlay-alert-buttons">
+            <button
+              onClick={() =>
+                setOverlayAlertData((prevData) => ({
+                  ...prevData,
+                  alertVisibility: false,
+                  alertType: "",
+                  errorMessage: "",
+                }))
+              }
+            >
+              Okay
+            </button>
+          </div>
+        </div>
+      </>
+    );
   }
 };
 export default OverlayAlert;
