@@ -71,7 +71,7 @@ const ItemInputMenu = ({
     }));
   };
 
-  const saveItem = async (newItemDTO) => {
+  const saveItem = async (itemDTO) => {
     let method = null;
     let param = "";
 
@@ -90,7 +90,7 @@ const ItemInputMenu = ({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(newItemDTO),
+        body: JSON.stringify(itemDTO),
       });
 
       if (!response.ok) {
