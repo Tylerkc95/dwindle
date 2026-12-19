@@ -163,25 +163,6 @@ const ItemInputMenu = ({
             onChange={handleChange}
             placeholder="Progress..."
           ></input>
-          <div className="overlay-buttons">
-            <button
-              onClick={() =>
-                menuType === "edit-item"
-                  ? setOverlayMenuData((prevData) => ({
-                      ...prevData,
-                      menuType: "item-details",
-                    }))
-                  : (resetFormData(), resetOverlayMenuData())
-              }
-            >
-              Cancel
-            </button>
-            <button onClick={() => handleSubmit()}>
-              {menuType === "edit-item" ? "Update Item" : "Save Item"}
-            </button>
-          </div>
-        </div>
-        <div className="overlay-right">
           <input
             id="item-tag-input"
             name="tag"
@@ -205,6 +186,23 @@ const ItemInputMenu = ({
             rows="5"
             cols="30"
           ></textarea>
+              <div className="overlay-buttons">
+            <button
+              onClick={() =>
+                menuType === "edit-item"
+                  ? setOverlayMenuData((prevData) => ({
+                      ...prevData,
+                      menuType: "item-details",
+                    }))
+                  : (resetFormData(), resetOverlayMenuData())
+              }
+            >
+              Cancel
+            </button>
+            <button onClick={() => handleSubmit()}>
+              {menuType === "edit-item" ? "Update Item" : "Save Item"}
+            </button>
+          </div>
         </div>
       </div>
     </>

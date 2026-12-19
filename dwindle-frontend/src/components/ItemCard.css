@@ -2,11 +2,12 @@
   background-color: var(--item-card);
   border: 1px solid black;
   padding: 0.5rem;
-  border-radius: 5%;
+  border-radius: 2%;
   transform: scale(1, 1);
   transition: 0.2s ease-out;
   width: 15rem;
   font-size: 1rem;
+  height: 200px
 }
 
 .item-card:hover {

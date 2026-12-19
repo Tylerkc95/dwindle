@@ -13,6 +13,9 @@ const ItemDetailsMenu = ({
           <span>Name: {item.name}</span>
           <span>Project: {item.project?.name ?? ""}</span>
           <span>Progress: {item.progress}</span>
+                    <span>Tags: {item.tag}</span>
+          <span>Actions: {item.action}</span>
+          <span>Description: {item.description}</span>
           <div className="overlay-buttons">
             <button
               onClick={() =>
@@ -48,11 +51,6 @@ const ItemDetailsMenu = ({
               Delete Item
             </button>
           </div>
-        </div>
-        <div className="overlay-right">
-          <span>Tags: {item.tag}</span>
-          <span>Actions: {item.action}</span>
-          <span>Description: {item.description}</span>
         </div>
       </div>
     </>

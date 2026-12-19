@@ -5,9 +5,6 @@ import "./Home.css";
 const Home = () => {
   return (
     <div id="home-page">
-      <header>
-        <h2>dwindle</h2>
-      </header>
 
       <main id="home-main">
         <div id="home-content">
