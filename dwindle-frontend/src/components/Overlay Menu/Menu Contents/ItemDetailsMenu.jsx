@@ -9,7 +9,6 @@ const ItemDetailsMenu = ({
       <div className="overlay-backdrop"></div>
       <div className="overlay-menu">
         <div className="overlay-left">
-          <img className="overlay-item-pic" src={item.image} />
           <span>Name: {item.name}</span>
           <span>Project: {item.project?.name ?? ""}</span>
           <span>Progress: {item.progress}</span>

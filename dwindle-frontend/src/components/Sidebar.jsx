@@ -3,18 +3,14 @@ import { useState } from "react";
 import SearchContainer from "./SearchContainer";
 import ItemDisplay from "./ItemDisplay";
 import settingsIcon from "../images/gear-solid-full.svg";
+import Header from "./Header";
 
 const Sidebar = ({ setOverlayMenuData, viewBy, setViewBy }) => {
   const [sidebarType, setSidebarType] = useState("item-nav");
 
   return (
     <div id="sidebar" className="pane">
-      <header>
-        <h2>
-          <Link to="/">dwindle </Link>
-        </h2>
-      </header>
-
+      <Header />
       {sidebarType === "item-nav" ? (
         <main>
           <SearchContainer

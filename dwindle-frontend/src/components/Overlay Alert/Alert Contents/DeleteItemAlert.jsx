@@ -10,28 +10,6 @@ const DeleteItemAlert = ({
 
   const { fetchItems, fetchProjects } = use(DataContext);
 
-  const deleteCategory = async (id) => {
-    try {
-      const response = await fetch(
-        `http://localhost:8080/api/categories/delete/${id}`,
-        {
-          method: "DELETE",
-          headers: { Authorization: "Bearer " + auth.token },
-        },
-      );
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(
-          errorData.message || `ERROR - Status ${response.status}`,
-        );
-      } else {
-        fetchCategories();
-      }
-    } catch (error) {
-      console.error(error.message);
-    }
-  };
-
   const deleteItem = async () => {
     try {
       const response = await fetch(

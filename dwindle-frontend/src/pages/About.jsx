@@ -1,15 +1,12 @@
 import { Link } from "react-router";
 import "./About.css";
+import Header from "../components/Header";
 
 const About = () => {
   return (
     <>
       <div id="about-page">
-        <header>
-          <h2>
-            <Link to="/">dwindle </Link>
-          </h2>
-        </header>
+      <Header />
         <h1 id="about-page-header">About</h1>
 
         <main id="about-main">
