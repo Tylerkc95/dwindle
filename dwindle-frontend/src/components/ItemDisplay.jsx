@@ -8,52 +8,44 @@ const ItemDisplay = ({ setOverlayMenuData, viewBy, displayType }) => {
   const { allItems, allProjects } = use(DataContext);
 
   const getAttributeValue = (item, attribute) => {
-  if (attribute === "project") {
-    return item.project?.projectId ?? "";
-  }
+    if (attribute === "project") {
+      return item.project?.projectId ?? "";
+    }
 
-  return item[attribute] ?? "";
-};
+    return (item[attribute] ?? "").trim().toLowerCase();
+  };
 
   // Creates an array of the unique options for each item attribute (ie project, tag, etc.)
-const listOptions = (attribute) =>
-  allItems.reduce((optionsList, item) => {
-    const option = getAttributeValue(item, attribute);
+  const listOptions = (attribute) =>
+    allItems.reduce((optionsList, item) => {
+      const option = getAttributeValue(item, attribute);
 
-    !optionsList.includes(option) && optionsList.push(option);
+      !optionsList.includes(option) && optionsList.push(option);
 
-    return optionsList;
-  }, []);
+      return optionsList;
+    }, []);
 
   const getOptionLabel = (option) => {
-  if (option === "") {
-    return `No ${viewBy} assigned`;
-  }
+    if (option === "") {
+      return `No ${viewBy} assigned`;
+    }
 
-  if (viewBy === "project") {
-    return allProjects.find(
-      project => project.projectId === option
-    )?.name ?? "";
-  }
+    if (viewBy === "project") {
+      return (
+        allProjects.find((project) => project.projectId === option)?.name ?? ""
+      );
+    }
 
-  return option;
-};
+    return option;
+  };
 
   // Small child components used throughout this parent component
   const CardHeader = ({ option }) => {
-    return (
-      <div className="card-header">
-{getOptionLabel(option)}
-      </div>
-    );
+    return <div className="card-header">{getOptionLabel(option)}</div>;
   };
 
   const ListHeader = ({ option, onClick }) => {
-    return (
-      <h3 onClick={onClick}>
-{getOptionLabel(option)}
-      </h3>
-    );
+    return <h3 onClick={onClick}>{getOptionLabel(option)}</h3>;
   };
 
   const ListItem = ({ item, onClick }) => {
@@ -75,7 +67,7 @@ const listOptions = (attribute) =>
 
   if (viewBy === "all-items") {
     return (
-      <div className={itemContainerClass}>
+      <div key="all-items" className={itemContainerClass}>
         {allItems.map((item, index) => (
           <ItemElement
             key={item.itemId}
@@ -96,9 +88,9 @@ const listOptions = (attribute) =>
     );
   } else {
     return (
-      <div>
+      <div key={viewBy}>
         {listOptions(viewBy).map((option, index) => (
-          <div key={option + index} className={groupContainerClass}>
+          <div key={option + "-" + index} className={groupContainerClass}>
             <CategoryElement option={option} />
             <ul className={itemContainerClass}>
               {allItems
